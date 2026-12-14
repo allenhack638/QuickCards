@@ -2101,7 +2101,8 @@ const sEndV = (ver="") => reminders +
     row(ic("download"),"Import cards","Backup or spreadsheet")) +
   label("About") + group(
     row(ic(ver?"system_update":"info"),"Version",VER[ver][0],"",VER[ver][1],VER[ver][2]) +
-    row(ic("shield"),"Privacy policy","",chev)) +
+    row(ic("shield"),"Privacy policy","",chev) +
+    row(ic("mail"),"Send feedback","Mail with app version and phone model",chev)) +
   `<div class="p40-gap"></div>` + group(row(ic("delete"),"Erase all data","","","danger"));
 const sEnd = sEndV();
 /* Round 3 (c): the one help affordance, an ⓘ in the Settings bar, opens a short sheet on the 3 hardest concepts. No other help text. */
@@ -2982,7 +2983,7 @@ F.push(box("Icons · Material Symbols Rounded", `<div style="display:grid;grid-t
   <div class="cmp-spec">one family: Material Symbols Rounded, weight 400, grade 0, optical size 24 · Round 8: FILL 1 (filled) for every list, row and leading icon in Settings, Manage, sheets, dialogs, banners and pickers; outline for bar actions and in-field icons · navigation bar per M3: selected filled, unselected outlined · 24 dp in bars/rows, 20 in menus/fields/banners, 18 in pills/discs · the pin mark filled · row icons ink-2 · every icon used filled exists in the set (-fill)</div>`, "wide"));
 const SI = [["Theme","contrast"],["Hide card numbers","visibility_off"],["Notes on cards","notes"],["Tags on cards","sell"],["Add cards by tapping","contactless"],["Expired cards","event_busy"],["Expires soon","hourglass_empty"],
   ["Clear clipboard","content_paste_off"],["Expiry and CVV notification","notifications"],["Autofill","password"],["App lock","lock"],["Lock now","lock_clock"],["Auto-lock","timer"],["Lock when you leave","phonelink_lock"],["Instant copy","touch_app"],
-  ["Expiry reminders","event_upcoming"],["Payment reminders","payments"],["Export backup","upload"],["Import cards","download"],["Version","info"],["Privacy policy","shield"],["Erase all data","delete"],
+  ["Expiry reminders","event_upcoming"],["Payment reminders","payments"],["Export backup","upload"],["Import cards","download"],["Version","info"],["Privacy policy","shield"],["Send feedback","mail"],["Erase all data","delete"],
   ["Holders","person"],["Banks","account_balance"],["Networks","credit_card"],["Types","style"],["Tags","sell"],["Archived","inventory_2"]];
 F.push(box("Icons · Settings and Manage rows", `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--s1) var(--s4)">${SI.map(([l,n])=>`<div style="display:flex;align-items:center;gap:var(--s3);min-height:var(--s10);color:var(--ink-2)">${ic(n+"-fill")}<span style="color:var(--ink);font-size:var(--f2)">${l}</span><span class="st-l mono" style="margin-left:auto">${n}</span></div>`).join("")}</div>
   <div class="cmp-spec">same family, weight, 24 box and ink-2 for every row · all filled (FILL 1), no filled/outline mix within rows · no person+key metaphors</div>`, "wide"));

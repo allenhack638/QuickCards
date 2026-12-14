@@ -3,7 +3,7 @@
 This is the working checklist for the Play upload. It is not part of the app contract; keep
 it current when the Console answers or the release process change.
 
-## Current status (2.6.1)
+## Current status (2.8.x)
 
 | Requirement | Status |
 |---|---|
@@ -12,6 +12,8 @@ it current when the Console answers or the release process change.
 | Public privacy-policy URL | `https://surety.money/privacy.html`, served from `docs/privacy.html` by GitHub Pages (`docs/CNAME`) |
 | In-app privacy policy | Settings › About › Privacy policy, bundled in `res/values/strings_privacy.xml` (no network) |
 | Data safety / content declarations | Answers below; enter them in Play Console |
+| Alpha track build | Last verified in Play Console: 2.6.1 (20 Nov 2026). 2.7.0-2.8.0 were released on GitHub; confirm in Play Console that the newest build reached Alpha and that the CI upload works |
+| Tester feedback | Settings › About › Send feedback (from 2.8.1) and the tester guide `docs/TESTING.md` |
 | 12 testers × 14 continuous days | Group `quickcards-testers@googlegroups.com` on the Alpha track; sign-up on https://surety.money |
 | Play App Signing | Enrolled with `quickcards-release.jks` (SHA-256 `B3:D9:…:D4:71`), same signature as the GitHub APK |
 

@@ -206,7 +206,7 @@ components:
 
 # Design System: QuickCards
 
-**Visual spec:** `prototype/inspo/10-daylight.html` (Daylight v1.1, locked). Open one frame with `?shot=<id>&theme=light|dark` (`&fs=2` previews 200% text). Its Foundations, Colour, Adaptive and Components sections are the visual source of truth; this file is the reference summary. Behaviour stays `prototype/v2.html` until the app ships Daylight. Decisions per round: `docs/agents/design/daylight/ROUND2_DECISIONS.md`, `ROUND8_OWNER.md`; strings to change: `docs/agents/design/daylight/STRINGS_PLAN.md` (local).
+**Visual spec:** `prototype/inspo/10-daylight.html` (Daylight v1.1, locked). Open one frame with `?shot=<id>&theme=light|dark` (`&fs=2` previews 200% text). Its Foundations, Colour, Adaptive and Components sections are the visual source of truth; this file is the reference summary. The app ships Daylight since 2.7.0; behaviour stays `prototype/v2.html`. Decisions per round: `docs/agents/design/daylight/ROUND2_DECISIONS.md`, `ROUND8_OWNER.md`; strings to change: `docs/agents/design/daylight/STRINGS_PLAN.md` (local).
 
 ## Overview
 
@@ -465,7 +465,8 @@ Material Symbols Rounded, weight 400, grade 0, optical size 24, one family. **Fi
 | Add cards by tapping | contactless | Import cards | download |
 | Expired cards | event_busy | Version | info |
 | Expires soon | hourglass_empty | Privacy policy | shield |
-| Clear clipboard | content_paste_off | Erase all data | delete |
+| Clear clipboard | content_paste_off | Send feedback | mail |
+| | | Erase all data | delete |
 | Expiry and CVV notification | notifications | Holders | person |
 | Autofill | password | Banks | account_balance |
 | App lock | lock | Networks | credit_card |

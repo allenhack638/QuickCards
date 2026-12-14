@@ -63,6 +63,7 @@ object QcIcons {
     val download: ImageVector by lazy { symbol("download", QcSymbolPaths.downloadFill) }
     val shield: ImageVector by lazy { symbol("shield", QcSymbolPaths.shieldFill) }
     val info: ImageVector by lazy { symbol("info", QcSymbolPaths.infoFill) }
+    val mail: ImageVector by lazy { symbol("mail", QcSymbolPaths.mailFill) }
     val eventBusy: ImageVector by lazy { symbol("eventBusy", QcSymbolPaths.eventBusyFill) }
     val eventUpcoming: ImageVector by lazy { symbol("eventUpcoming", QcSymbolPaths.eventUpcomingFill) }
     val hourglassBottom: ImageVector by lazy { symbol("hourglassBottom", QcSymbolPaths.hourglassEmptyFill) }

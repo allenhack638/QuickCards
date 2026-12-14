@@ -70,6 +70,12 @@
     <string name="settings_version_value">%1$s</string>
     <string name="settings_privacy_title">Privacy policy</string>
     <string name="settings_privacy_back">Back</string>
+    <string name="settings_feedback_title">Send feedback</string>
+    <string name="settings_feedback_subtitle">Mail with app version and phone model</string>
+    <string name="settings_feedback_address" translatable="false">support@surety.money</string>
+    <string name="settings_feedback_subject">QuickCards %1$s feedback</string>
+    <string name="settings_feedback_body">\n\n\nQuickCards %1$s\nPhone: %2$s</string>
+    <string name="settings_feedback_no_app">No mail app found. Write to support@surety.money</string>
     <string name="settings_update_available">%1$s · Update available</string>
     <string name="settings_update_downloading">%1$s · Downloading update</string>
     <string name="settings_update_ready">%1$s · Restart to update</string>
