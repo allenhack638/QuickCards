@@ -174,6 +174,7 @@ TextField value change -> SmartPaste.apply (pure, feature/cardform)
 | Screen capture | `FLAG_SECURE` on every activity in release (`BuildConfig.SECURE_WINDOW`); recents screenshot disabled on API 33+; debug deliberately allows QA screenshots | `core/ui/base/BaseActivity.kt` |
 | Network | No `INTERNET` or `ACCESS_NETWORK_STATE` permission and no network calls; no backup of app data (`allowBackup=false`). The merged manifests are parsed by `OfflineManifestGuardTest` / `verifyOfflineManifest`. The EmojiCompat initializer is removed in the manifest so the default downloadable-font path cannot run. Play in-app updates (`com.google.android.play:app-update`, `core/update/AppUpdates.kt`) is the one Google library: it binds to the Play Store app over IPC, adds no permission, and fails quietly on non-Play installs. | `AndroidManifest.xml`, `app/build.gradle` |
 | Privacy policy | Bundled as text in Settings › About, so it needs no WebView or network permission; the public copy is `docs/privacy.html` | `feature/settings/PrivacyScreen.kt`, `res/values/strings_privacy.xml` |
+| Feedback | Settings › About › Send feedback hands an `ACTION_SENDTO` mailto intent to the user's mail app (no permission, no network in QuickCards). The body holds only `VERSION_NAME` and the phone model; never add card data, holder, bank, note or settings. No mail app: a snackbar shows the address | `feature/settings/FeedbackMail.kt` |
 
 **Invariants**
 

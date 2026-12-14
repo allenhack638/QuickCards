@@ -3,6 +3,7 @@ package com.quickcards.app.feature.settings
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
 import android.provider.Settings
 import android.view.autofill.AutofillManager
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -23,6 +24,7 @@ import androidx.compose.ui.semantics.selected
 import com.quickcards.app.core.ui.components.QcNestedTopBar
 import com.quickcards.app.core.ui.components.HelpTopic
 import com.quickcards.app.core.ui.components.QcHelpSheet
+import com.quickcards.app.core.ui.components.LocalSnackbar
 import com.quickcards.app.core.ui.theme.QcDimens
 import com.quickcards.app.core.ui.theme.QcSize
 import androidx.compose.foundation.layout.Column
@@ -301,6 +303,7 @@ fun SettingsScreen(
                         onClick = onPrivacy,
                         trailing = { QcChevron() }
                     )
+                    FeedbackRow()
                 }
             }
         }
@@ -460,6 +463,35 @@ private fun AutofillRow(settings: AppSettings, modifier: Modifier) {
                 modifier = Modifier.semantics { contentDescription = finishLabel }
             )
         }
+    )
+}
+
+/** Opens the mail app with the app version and phone model only. */
+@Composable
+private fun FeedbackRow() {
+    val context = LocalContext.current
+    val snackbar = LocalSnackbar.current
+    val version = BuildConfig.VERSION_NAME
+    val address = stringResource(R.string.settings_feedback_address)
+    val subject = stringResource(R.string.settings_feedback_subject, version)
+    val body = stringResource(
+        R.string.settings_feedback_body,
+        version,
+        FeedbackMail.phoneModel(Build.MANUFACTURER.orEmpty(), Build.MODEL.orEmpty())
+    )
+    val noApp = stringResource(R.string.settings_feedback_no_app)
+    QcListRow(
+        title = stringResource(R.string.settings_feedback_title),
+        icon = QcIcons.mail,
+        subtitle = stringResource(R.string.settings_feedback_subtitle),
+        onClick = {
+            AppLockController.beginShareSheet()
+            val opened = runCatching {
+                context.startActivity(FeedbackMail.intent(address, subject, body))
+            }.isSuccess
+            if (!opened) snackbar.show(noApp, long = true)
+        },
+        trailing = { QcChevron() }
     )
 }
 

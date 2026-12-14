@@ -495,6 +495,7 @@ When you choose to send data somewhere
 - Export backup: you choose a file location. The backup is encrypted with the password you enter. Where the file goes, including a cloud provider you pick, is your choice.
 - Clipboard: copying a card value places it on the Android clipboard for the time you chose, then QuickCards clears it. On Android 13 and later the clip is marked sensitive.
 - Notifications: after you copy a card number, a silent notification shows that card’s expiry and CVV for a short time. It is on by default for new installs, it never shows on the lock screen, and you can turn it off in Settings › Copying. Reminders show only the bank and the last four digits.
+- Send feedback: Settings › About › Send feedback opens your mail app with a message to support@surety.money. QuickCards adds only the app version and the phone model; you see and edit everything before you send it, and your mail app sends it, not QuickCards. No card data is ever added.
 
 Permissions and why
 - Biometric or device credential: unlock the app and sensitive actions.
@@ -911,6 +912,7 @@ function settingsHTML() {
     <div class="subhead">About</div>
     <div class="li"><span class="lead">${I('info')}</span><span class="txt"><span class="h">Version</span><span class="s tnum">2.5.0</span></span></div>
     ${row('privacy', 'shield', 'Privacy policy', 'How your card data is handled')}
+    ${row('feedback', 'mail', 'Send feedback', 'Mail with app version and phone model')}
     <div class="li two" style="margin-bottom:24px"><span class="lead">${I('offline')}</span><span class="txt"><span class="h">Works offline</span><span class="s">QuickCards has no network access</span></span></div>
   </div>`;
 }
@@ -1584,6 +1586,8 @@ app.addEventListener('click', e => {
   switch (a) {
     case 'back': return back();
     case 'privacy': return privacyScreen();
+    // Opens the mail app (mailto: support@surety.money) with only the app version and phone model in the body.
+    case 'feedback': return snackbar('Opens your mail app');
     case 'tab': return goTab(t.dataset.tab);
     case 'search': S.search = { on: true, q: '' }; return render('fwd');
     case 'clearq': S.search.q = ''; return render();
