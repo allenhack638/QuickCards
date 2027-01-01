@@ -303,7 +303,7 @@ private fun CopyDisc(card: HomeCard, last4: String, copied: Boolean, enabled: Bo
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                imageVector = if (copied) QcIcons.check else QcIcons.copyOutlined,
+                imageVector = if (copied) QcIcons.check else QcIcons.copy,
                 contentDescription = null,
                 tint = ink,
                 modifier = Modifier.size(QcSize.iconSm)

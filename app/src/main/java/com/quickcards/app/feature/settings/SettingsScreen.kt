@@ -299,7 +299,7 @@ fun SettingsScreen(
                     VersionRow(updateState, onUpdate, onCompleteUpdate)
                     QcListRow(
                         title = stringResource(R.string.settings_privacy_title),
-                        icon = QcIcons.encryptedOutline,
+                        icon = QcIcons.encrypted,
                         onClick = onPrivacy,
                         trailing = { QcChevron() }
                     )
@@ -309,7 +309,7 @@ fun SettingsScreen(
         }
     }
     val helpButton: @Composable RowScope.() -> Unit = {
-        QcIconButton(QcIcons.infoOutline, stringResource(R.string.settings_help), { helpOpen = true })
+        QcIconButton(QcIcons.info, stringResource(R.string.settings_help), { helpOpen = true })
     }
 
     if (twoPane) {
@@ -504,7 +504,7 @@ private fun VersionRow(state: AppUpdates.State, onUpdate: () -> Unit, onComplete
     }
     QcListRow(
         title = stringResource(R.string.settings_version_title),
-        icon = if (state == AppUpdates.State.None) QcIcons.infoOutline else QcIcons.update,
+        icon = if (state == AppUpdates.State.None) QcIcons.info else QcIcons.update,
         subtitle = subtitle,
         subtitleColor = if (action != null) accent else null,
         onClick = action

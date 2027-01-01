@@ -115,7 +115,7 @@ private fun GetStep(state: BackupHostState) {
         QcTextButton(
             text = stringResource(R.string.import_help_link),
             onClick = { state.sheetHelpOpen = true },
-            icon = QcIcons.infoOutline,
+            icon = QcIcons.info,
             modifier = Modifier.padding(top = QcSpacing.s2, start = QcSpacing.s1)
         )
     }
