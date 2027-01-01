@@ -32,6 +32,7 @@ class SettingsCopyTest {
         "settings_copy_window_subtitle",
         "settings_copy_window_body",
         "settings_backup_import_subtitle",
+        "settings_feedback_subtitle",
         "settings_autofill_subtitle_choose",
         "settings_expiry_reminders_subtitle",
         "settings_payment_reminders_subtitle",

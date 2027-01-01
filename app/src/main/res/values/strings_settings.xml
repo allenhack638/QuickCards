@@ -70,6 +70,10 @@
     <string name="settings_version_value">%1$s</string>
     <string name="settings_privacy_title">Privacy policy</string>
     <string name="settings_privacy_back">Back</string>
+    <string name="settings_feedback_title">Send feedback</string>
+    <string name="settings_feedback_subtitle">Opens a short form</string>
+    <string name="settings_feedback_form_url" translatable="false">https://docs.google.com/forms/d/e/1FAIpQLSfsRLf3bulF-yCxztVc2kHY-kcCdV6W8QlH2BjqAYXJ40tsjw/viewform</string>
+    <string name="settings_feedback_no_browser">No browser found. Write to support@surety.money</string>
     <string name="settings_update_available">%1$s · Update available</string>
     <string name="settings_update_downloading">%1$s · Downloading update</string>
     <string name="settings_update_ready">%1$s · Restart to update</string>

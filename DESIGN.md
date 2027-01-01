@@ -206,7 +206,7 @@ components:
 
 # Design System: QuickCards
 
-**Visual spec:** `prototype/inspo/10-daylight.html` (Daylight v1.1, locked). Open one frame with `?shot=<id>&theme=light|dark` (`&fs=2` previews 200% text). Its Foundations, Colour, Adaptive and Components sections are the visual source of truth; this file is the reference summary. Behaviour stays `prototype/v2.html` until the app ships Daylight. Decisions per round: `docs/agents/design/daylight/ROUND2_DECISIONS.md`, `ROUND8_OWNER.md`; strings to change: `docs/agents/design/daylight/STRINGS_PLAN.md` (local).
+**Visual spec:** `prototype/inspo/10-daylight.html` (Daylight v1.1, locked). Open one frame with `?shot=<id>&theme=light|dark` (`&fs=2` previews 200% text). Its Foundations, Colour, Adaptive and Components sections are the visual source of truth; this file is the reference summary. The app ships Daylight since 2.7.0; behaviour stays `prototype/v2.html`. Decisions per round: `docs/agents/design/daylight/ROUND2_DECISIONS.md`, `ROUND8_OWNER.md`; strings to change: `docs/agents/design/daylight/STRINGS_PLAN.md` (local).
 
 ## Overview
 
@@ -454,7 +454,7 @@ Outlined field, min 48, `r-md`, 1dp `outline`; focus 2dp accent; error = `danger
 
 ### Icons
 
-Material Symbols Rounded, weight 400, grade 0, optical size 24, one family. **Filled (FILL 1)** for every list, row and leading icon in Settings, Manage, sheets, dialogs, banners and pickers; outlined for top-bar actions and in-field icons. Navigation bar per M3: selected filled, unselected outlined. Row icons `ink-2`.
+Material Symbols Rounded, weight 400, grade 0, optical size 24, one family. **Outline (FILL 0) everywhere** (owner choice A, 1 Jan 2027): every list, row and leading icon in Settings, Manage, sheets, dialogs, banners and pickers, plus top-bar actions and in-field icons, so no screen mixes solid and line glyphs. Filled glyphs are kept only for state: the selected navigation item (M3: selected filled, unselected outlined), the pin mark, and the success and error marks. Where a plain outline reads as an empty shape, use the variant with an inner detail (Privacy policy uses `encrypted`, the shield with a keyhole, not `shield`). Row subtitles stay on one line at 360 dp; write them short rather than let them wrap. Row icons `ink-2`.
 
 | Row | Icon | Row | Icon |
 |---|---|---|---|
@@ -464,8 +464,9 @@ Material Symbols Rounded, weight 400, grade 0, optical size 24, one family. **Fi
 | Tags on cards | sell | Export backup | upload |
 | Add cards by tapping | contactless | Import cards | download |
 | Expired cards | event_busy | Version | info |
-| Expires soon | hourglass_empty | Privacy policy | shield |
-| Clear clipboard | content_paste_off | Erase all data | delete |
+| Expires soon | hourglass_empty | Privacy policy | encrypted |
+| Clear clipboard | content_paste_off | Send feedback | mail |
+| | | Erase all data | delete |
 | Expiry and CVV notification | notifications | Holders | person |
 | Autofill | password | Banks | account_balance |
 | App lock | lock | Networks | credit_card |
@@ -576,7 +577,7 @@ Nothing moves on its own: no tilt, particles, rolling digits or flips. Reduced m
 | Pattern strokes | Canvas `drawCircle` / `drawPath`, 1.dp |
 | Grain | Bundled 160 × 160 noise bitmap, `BlendMode.Overlay` 14% |
 | Network mark tone | `Image(net_x)` or `Image(net_x_mono, colorFilter = ColorFilter.tint(White))`; list slot `Box(40 × 24.dp)` + `ContentScale.Fit` |
-| Icons | Material Symbols Rounded, filled (`Icons.Rounded.*`) via `QcIcons.kt` |
+| Icons | Material Symbols Rounded, outline (FILL 0; filled only for state marks) as path data in `QcSymbolPaths.kt`, exposed via `QcIcons.kt` |
 | Snackbar | `SnackbarHost` + `Snackbar` (no icon), shape `r-md`, inverse colours |
 | Sheet / dialog / menu | `QcModalBottomSheet` / `QcDialog` / `QcDropdownMenu` |
 | Sheet footer | `QcSheetActions`: full-width `FilledTonalButton` / `Button` + `OutlinedButton`, 24.dp sides (screens 16.dp) |

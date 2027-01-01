@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## [2.8.1] - 2026-12-14
+
+- Added: Settings › About › Send feedback opens a short feedback form in your browser. Only the app version, phone model and Android version are filled in; no card data.
+- Changed: the privacy policy explains Send feedback (effective 1 January 2027).
+- Changed: every icon in lists, rows, sheets and dialogs is now a line icon, so no screen mixes solid and line icons. Privacy policy and the lock screen use a shield with a keyhole.
+
 ## [2.8.0] - 2026-11-25
 
 - Added: Best today. Give a credit card its statement day (on your bill as 'statement date') and due day, and the card that gives you the most days to pay for a purchase made today shows a "Best today" chip. Tap it to see the bill dates and how many days you get.

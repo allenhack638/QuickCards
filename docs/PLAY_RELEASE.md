@@ -3,7 +3,7 @@
 This is the working checklist for the Play upload. It is not part of the app contract; keep
 it current when the Console answers or the release process change.
 
-## Current status (2.6.1)
+## Current status (2.8.x)
 
 | Requirement | Status |
 |---|---|
@@ -12,6 +12,8 @@ it current when the Console answers or the release process change.
 | Public privacy-policy URL | `https://surety.money/privacy.html`, served from `docs/privacy.html` by GitHub Pages (`docs/CNAME`) |
 | In-app privacy policy | Settings › About › Privacy policy, bundled in `res/values/strings_privacy.xml` (no network) |
 | Data safety / content declarations | Answers below; enter them in Play Console |
+| Alpha track build | Last verified in Play Console: 2.6.1 (20 Nov 2026). 2.7.0-2.8.0 were released on GitHub; confirm in Play Console that the newest build reached Alpha and that the CI upload works |
+| Tester feedback | Settings › About › Send feedback (from 2.8.1) and the tester guide `docs/TESTING.md` |
 | 12 testers × 14 continuous days | Group `quickcards-testers@googlegroups.com` on the Alpha track; sign-up on https://surety.money |
 | Play App Signing | Enrolled with `quickcards-release.jks` (SHA-256 `B3:D9:…:D4:71`), same signature as the GitHub APK |
 
@@ -63,7 +65,9 @@ The app has no server, no account, no analytics/ads SDK and no `INTERNET` permis
   - "Collect" means transmitting data off the device; everything is on-device only.
   - Share, Autofill and Export are **user-initiated** transfers to a destination the user
     chooses, which the Data safety definition exempts from "sharing". The privacy policy
-    spells this out.
+    spells this out. Send feedback is the same: the app only opens a form in the browser with
+    the version, phone model and Android version prefilled; nothing leaves until the user
+    submits it in the browser.
 - **Data encrypted in transit:** not applicable (nothing is transmitted).
 - **Deletion:** users can permanently erase everything in Settings › Backup › Erase all data.
 - **Independent security review:** optional; not claimed.
@@ -110,6 +114,8 @@ export ANDROID_SERIAL=<serial>
 ./gradlew :app:assembleDebug
 adb -s "$ANDROID_SERIAL" install -r app/build/outputs/apk/debug/QuickCards-debug.apk
 ```
+
+Before each release, add the new versionName (for example `2.9.0`) as an option of the **App version** dropdown in the QuickCards feedback form (Surety Google account), or feedback from that version arrives with the version blank.
 
 CI builds the AAB on a `v<versionName>` release and uploads `play-upload` (AAB + mapping).
 When the `PLAY_SERVICE_ACCOUNT_JSON` secret is set, CI also uploads the bundle and mapping to

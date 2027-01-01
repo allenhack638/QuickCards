@@ -3,6 +3,7 @@ package com.quickcards.app.feature.settings
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
 import android.provider.Settings
 import android.view.autofill.AutofillManager
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -23,6 +24,7 @@ import androidx.compose.ui.semantics.selected
 import com.quickcards.app.core.ui.components.QcNestedTopBar
 import com.quickcards.app.core.ui.components.HelpTopic
 import com.quickcards.app.core.ui.components.QcHelpSheet
+import com.quickcards.app.core.ui.components.LocalSnackbar
 import com.quickcards.app.core.ui.theme.QcDimens
 import com.quickcards.app.core.ui.theme.QcSize
 import androidx.compose.foundation.layout.Column
@@ -297,16 +299,17 @@ fun SettingsScreen(
                     VersionRow(updateState, onUpdate, onCompleteUpdate)
                     QcListRow(
                         title = stringResource(R.string.settings_privacy_title),
-                        icon = QcIcons.shield,
+                        icon = QcIcons.encrypted,
                         onClick = onPrivacy,
                         trailing = { QcChevron() }
                     )
+                    FeedbackRow()
                 }
             }
         }
     }
     val helpButton: @Composable RowScope.() -> Unit = {
-        QcIconButton(QcIcons.infoOutline, stringResource(R.string.settings_help), { helpOpen = true })
+        QcIconButton(QcIcons.info, stringResource(R.string.settings_help), { helpOpen = true })
     }
 
     if (twoPane) {
@@ -460,6 +463,31 @@ private fun AutofillRow(settings: AppSettings, modifier: Modifier) {
                 modifier = Modifier.semantics { contentDescription = finishLabel }
             )
         }
+    )
+}
+
+/** Opens the feedback form in the browser, prefilled with the version, phone, Android version and source only. */
+@Composable
+private fun FeedbackRow() {
+    val context = LocalContext.current
+    val snackbar = LocalSnackbar.current
+    val url = FeedbackForm.url(
+        formUrl = stringResource(R.string.settings_feedback_form_url),
+        versionName = BuildConfig.VERSION_NAME,
+        phone = FeedbackForm.phoneModel(Build.MANUFACTURER.orEmpty(), Build.MODEL.orEmpty()),
+        android = FeedbackForm.androidVersion(Build.VERSION.SDK_INT)
+    )
+    val noBrowser = stringResource(R.string.settings_feedback_no_browser)
+    QcListRow(
+        title = stringResource(R.string.settings_feedback_title),
+        icon = QcIcons.mail,
+        subtitle = stringResource(R.string.settings_feedback_subtitle),
+        onClick = {
+            AppLockController.beginShareSheet()
+            val opened = runCatching { context.startActivity(FeedbackForm.intent(url)) }.isSuccess
+            if (!opened) snackbar.show(noBrowser, long = true)
+        },
+        trailing = { QcChevron() }
     )
 }
 

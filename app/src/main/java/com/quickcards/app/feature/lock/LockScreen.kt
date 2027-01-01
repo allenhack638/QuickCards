@@ -122,7 +122,7 @@ fun LockScreen(onUnlock: () -> Unit) {
                         modifier = Modifier.padding(top = QcSpacing.s6)
                     ) {
                         Icon(
-                            imageVector = QcIcons.shield,
+                            imageVector = QcIcons.encrypted,
                             contentDescription = null,
                             tint = colors.ink2,
                             modifier = Modifier.size(QcSize.iconXs)

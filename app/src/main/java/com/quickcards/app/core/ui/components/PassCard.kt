@@ -478,7 +478,7 @@ private fun CopyPill(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
-                imageVector = if (copied) QcIcons.check else QcIcons.copyOutlined,
+                imageVector = if (copied) QcIcons.check else QcIcons.copy,
                 contentDescription = null,
                 tint = ink,
                 modifier = Modifier.size(QcSize.iconSm)
@@ -513,7 +513,7 @@ private fun DueStrip(text: String, onMarkPaid: (() -> Unit)?) {
         horizontalArrangement = Arrangement.spacedBy(QcSpacing.s2)
     ) {
         Icon(
-            imageVector = QcIcons.paymentsOutlined,
+            imageVector = QcIcons.payments,
             contentDescription = null,
             tint = PassColors.OnArt,
             modifier = Modifier.size(QcSize.iconSm)

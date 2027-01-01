@@ -19,8 +19,9 @@ private fun symbol(name: String, path: String): ImageVector =
         .build()
 
 /**
- * Material Symbols Rounded. Rows, sheets, dialogs, banners and pickers use the filled glyphs;
- * bar actions, in-field icons and unselected navigation items use the outlined ones.
+ * Material Symbols Rounded, weight 400. Everything is outlined (FILL 0): rows, sheets, dialogs,
+ * banners, pickers, bar actions and in-field icons (owner choice A, 1 Jan 2027). Filled glyphs are
+ * kept only for state: the selected navigation item, the pinned mark, success and error marks.
  */
 object QcIcons {
     val search: ImageVector by lazy { symbol("search", QcSymbolPaths.search) }
@@ -40,57 +41,55 @@ object QcIcons {
     val pin: ImageVector by lazy { symbol("pin", QcSymbolPaths.pushPin) }
     val offline: ImageVector by lazy { symbol("offline", QcSymbolPaths.cloudOff) }
     val warning: ImageVector by lazy { symbol("warning", QcSymbolPaths.warning) }
-    val infoOutline: ImageVector by lazy { symbol("infoOutline", QcSymbolPaths.info) }
     val help: ImageVector by lazy { symbol("help", QcSymbolPaths.help) }
     val card: ImageVector by lazy { symbol("card", QcSymbolPaths.creditCard) }
     val manage: ImageVector by lazy { symbol("manage", QcSymbolPaths.category) }
     val settings: ImageVector by lazy { symbol("settings", QcSymbolPaths.settings) }
-    val copyOutlined: ImageVector by lazy { symbol("copyOutlined", QcSymbolPaths.contentCopy) }
-    val paymentsOutlined: ImageVector by lazy { symbol("paymentsOutlined", QcSymbolPaths.payments) }
 
     val chevronRight: ImageVector by lazy { symbol("chevronRight", QcSymbolPaths.chevronRightFill) }
-    val copy: ImageVector by lazy { symbol("copy", QcSymbolPaths.contentCopyFill) }
-    val edit: ImageVector by lazy { symbol("edit", QcSymbolPaths.editFill) }
-    val delete: ImageVector by lazy { symbol("delete", QcSymbolPaths.deleteFill) }
-    val share: ImageVector by lazy { symbol("share", QcSymbolPaths.shareFill) }
+    val copy: ImageVector by lazy { symbol("copy", QcSymbolPaths.contentCopy) }
+    val edit: ImageVector by lazy { symbol("edit", QcSymbolPaths.editOutline) }
+    val delete: ImageVector by lazy { symbol("delete", QcSymbolPaths.deleteOutline) }
+    val share: ImageVector by lazy { symbol("share", QcSymbolPaths.shareOutline) }
     val pinFilled: ImageVector by lazy { symbol("pinFilled", QcSymbolPaths.pushPinFill) }
-    val lock: ImageVector by lazy { symbol("lock", QcSymbolPaths.lockFill) }
-    val contrast: ImageVector by lazy { symbol("contrast", QcSymbolPaths.contrastFill) }
-    val bell: ImageVector by lazy { symbol("bell", QcSymbolPaths.notificationsFill) }
-    val timer: ImageVector by lazy { symbol("timer", QcSymbolPaths.timerFill) }
-    val payments: ImageVector by lazy { symbol("payments", QcSymbolPaths.paymentsFill) }
-    val upload: ImageVector by lazy { symbol("upload", QcSymbolPaths.uploadFill) }
-    val download: ImageVector by lazy { symbol("download", QcSymbolPaths.downloadFill) }
-    val shield: ImageVector by lazy { symbol("shield", QcSymbolPaths.shieldFill) }
-    val info: ImageVector by lazy { symbol("info", QcSymbolPaths.infoFill) }
-    val eventBusy: ImageVector by lazy { symbol("eventBusy", QcSymbolPaths.eventBusyFill) }
-    val eventUpcoming: ImageVector by lazy { symbol("eventUpcoming", QcSymbolPaths.eventUpcomingFill) }
-    val hourglassBottom: ImageVector by lazy { symbol("hourglassBottom", QcSymbolPaths.hourglassEmptyFill) }
-    val notes: ImageVector by lazy { symbol("notes", QcSymbolPaths.notesFill) }
-    val tag: ImageVector by lazy { symbol("tag", QcSymbolPaths.sellFill) }
-    val person: ImageVector by lazy { symbol("person", QcSymbolPaths.personFill) }
-    val bank: ImageVector by lazy { symbol("bank", QcSymbolPaths.accountBalanceFill) }
-    val network: ImageVector by lazy { symbol("network", QcSymbolPaths.creditCardFill) }
-    val type: ImageVector by lazy { symbol("type", QcSymbolPaths.styleFill) }
-    val inventory2: ImageVector by lazy { symbol("inventory2", QcSymbolPaths.inventory2Fill) }
-    val unarchive: ImageVector by lazy { symbol("unarchive", QcSymbolPaths.unarchiveFill) }
-    val clipboard: ImageVector by lazy { symbol("clipboard", QcSymbolPaths.contentPasteOffFill) }
-    val autofill: ImageVector by lazy { symbol("autofill", QcSymbolPaths.passwordFill) }
-    val password: ImageVector by lazy { symbol("password", QcSymbolPaths.passwordFill) }
-    val fingerprint: ImageVector by lazy { symbol("fingerprint", QcSymbolPaths.fingerprintFill) }
-    val update: ImageVector by lazy { symbol("update", QcSymbolPaths.systemUpdateFill) }
-    val file: ImageVector by lazy { symbol("file", QcSymbolPaths.descriptionFill) }
-    val table: ImageVector by lazy { symbol("table", QcSymbolPaths.tableChartFill) }
-    val autoFixHigh: ImageVector by lazy { symbol("autoFixHigh", QcSymbolPaths.autoFixHighFill) }
-    val touchApp: ImageVector by lazy { symbol("touchApp", QcSymbolPaths.touchAppFill) }
-    val lockClock: ImageVector by lazy { symbol("lockClock", QcSymbolPaths.lockClockFill) }
-    val phonelinkLock: ImageVector by lazy { symbol("phonelinkLock", QcSymbolPaths.phonelinkLockFill) }
-    val contactless: ImageVector by lazy { symbol("contactless", QcSymbolPaths.contactlessFill) }
-    val hideNumbers: ImageVector by lazy { symbol("hideNumbers", QcSymbolPaths.visibilityOffFill) }
+    val lock: ImageVector by lazy { symbol("lock", QcSymbolPaths.lock) }
+    val contrast: ImageVector by lazy { symbol("contrast", QcSymbolPaths.contrast) }
+    val bell: ImageVector by lazy { symbol("bell", QcSymbolPaths.notifications) }
+    val timer: ImageVector by lazy { symbol("timer", QcSymbolPaths.timer) }
+    val payments: ImageVector by lazy { symbol("payments", QcSymbolPaths.payments) }
+    val upload: ImageVector by lazy { symbol("upload", QcSymbolPaths.upload) }
+    val download: ImageVector by lazy { symbol("download", QcSymbolPaths.download) }
+    val info: ImageVector by lazy { symbol("info", QcSymbolPaths.info) }
+    val mail: ImageVector by lazy { symbol("mail", QcSymbolPaths.mail) }
+
+    val eventBusy: ImageVector by lazy { symbol("eventBusy", QcSymbolPaths.eventBusy) }
+    val eventUpcoming: ImageVector by lazy { symbol("eventUpcoming", QcSymbolPaths.eventUpcoming) }
+    val hourglassBottom: ImageVector by lazy { symbol("hourglassBottom", QcSymbolPaths.hourglassEmpty) }
+    val notes: ImageVector by lazy { symbol("notes", QcSymbolPaths.notes) }
+    val tag: ImageVector by lazy { symbol("tag", QcSymbolPaths.sell) }
+    val person: ImageVector by lazy { symbol("person", QcSymbolPaths.person) }
+    val bank: ImageVector by lazy { symbol("bank", QcSymbolPaths.accountBalance) }
+    val network: ImageVector by lazy { symbol("network", QcSymbolPaths.creditCard) }
+    val type: ImageVector by lazy { symbol("type", QcSymbolPaths.style) }
+    val inventory2: ImageVector by lazy { symbol("inventory2", QcSymbolPaths.inventory2) }
+    val unarchive: ImageVector by lazy { symbol("unarchive", QcSymbolPaths.unarchive) }
+    val clipboard: ImageVector by lazy { symbol("clipboard", QcSymbolPaths.contentPasteOff) }
+    val autofill: ImageVector by lazy { symbol("autofill", QcSymbolPaths.password) }
+    val password: ImageVector by lazy { symbol("password", QcSymbolPaths.password) }
+    val fingerprint: ImageVector by lazy { symbol("fingerprint", QcSymbolPaths.fingerprint) }
+    val update: ImageVector by lazy { symbol("update", QcSymbolPaths.systemUpdate) }
+    val file: ImageVector by lazy { symbol("file", QcSymbolPaths.description) }
+    val table: ImageVector by lazy { symbol("table", QcSymbolPaths.tableChart) }
+    val autoFixHigh: ImageVector by lazy { symbol("autoFixHigh", QcSymbolPaths.autoFixHigh) }
+    val touchApp: ImageVector by lazy { symbol("touchApp", QcSymbolPaths.touchApp) }
+    val lockClock: ImageVector by lazy { symbol("lockClock", QcSymbolPaths.lockClock) }
+    val phonelinkLock: ImageVector by lazy { symbol("phonelinkLock", QcSymbolPaths.phonelinkLock) }
+    val contactless: ImageVector by lazy { symbol("contactless", QcSymbolPaths.contactless) }
+    val hideNumbers: ImageVector by lazy { symbol("hideNumbers", QcSymbolPaths.visibilityOff) }
     val error: ImageVector by lazy { symbol("error", QcSymbolPaths.errorFill) }
     val palette: ImageVector by lazy { symbol("palette", QcSymbolPaths.palette) }
     val checkCircle: ImageVector by lazy { symbol("checkCircle", QcSymbolPaths.checkCircleFill) }
-    val encrypted: ImageVector by lazy { symbol("encrypted", QcSymbolPaths.encryptedFill) }
+    val encrypted: ImageVector by lazy { symbol("encrypted", QcSymbolPaths.encrypted) }
     val doneAll: ImageVector by lazy { symbol("doneAll", QcSymbolPaths.doneAll) }
     val folderOpen: ImageVector by lazy { symbol("folderOpen", QcSymbolPaths.folderOpen) }
 
