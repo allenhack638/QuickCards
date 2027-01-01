@@ -476,7 +476,7 @@ function saveScroll() { if (top().name === 'home') { const sc = $('.scroll', scr
 const ROOT = { cards: 'home', manage: 'manage', settings: 'settings' };
 
 const PRIVACY_TEXT = `QuickCards privacy policy
-Effective 28 October 2026
+Effective 1 January 2027
 
 Who we are
 QuickCards (package com.quickcards.app) is a local-first card organizer published by Surety. Privacy contact: support@surety.money.
@@ -495,7 +495,7 @@ When you choose to send data somewhere
 - Export backup: you choose a file location. The backup is encrypted with the password you enter. Where the file goes, including a cloud provider you pick, is your choice.
 - Clipboard: copying a card value places it on the Android clipboard for the time you chose, then QuickCards clears it. On Android 13 and later the clip is marked sensitive.
 - Notifications: after you copy a card number, a silent notification shows that card’s expiry and CVV for a short time. It is on by default for new installs, it never shows on the lock screen, and you can turn it off in Settings › Copying. Reminders show only the bank and the last four digits.
-- Send feedback: Settings › About › Send feedback opens your mail app with a message to support@surety.money. QuickCards adds only the app version and the phone model; you see and edit everything before you send it, and your mail app sends it, not QuickCards. No card data is ever added.
+- Send feedback: Settings › About › Send feedback opens a short feedback form (a Google Form run by Google) in your browser. QuickCards fills in only the app version, the phone model, the Android version and the source "In-app"; you see and can change everything before you submit it, and your browser sends it, not QuickCards. No card data is ever added. Answers are read by Surety to improve the app. You can also write to support@surety.money.
 
 Permissions and why
 - Biometric or device credential: unlock the app and sensitive actions.
@@ -911,8 +911,8 @@ function settingsHTML() {
     <button class="li two sl danger" data-act="clearall"><span class="lead">${I('trash')}</span><span class="txt"><span class="h">Erase all data</span><span class="s">Cards, holders, banks, types and tags</span></span></button>
     <div class="subhead">About</div>
     <div class="li"><span class="lead">${I('info')}</span><span class="txt"><span class="h">Version</span><span class="s tnum">2.5.0</span></span></div>
-    ${row('privacy', 'shield', 'Privacy policy', 'How your card data is handled')}
-    ${row('feedback', 'mail', 'Send feedback', 'Mail with app version and phone model')}
+    ${row('privacy', 'encrypted', 'Privacy policy', 'How your card data is handled')}
+    ${row('feedback', 'mail', 'Send feedback', 'Opens a short form')}
     <div class="li two" style="margin-bottom:24px"><span class="lead">${I('offline')}</span><span class="txt"><span class="h">Works offline</span><span class="s">QuickCards has no network access</span></span></div>
   </div>`;
 }
@@ -1586,8 +1586,8 @@ app.addEventListener('click', e => {
   switch (a) {
     case 'back': return back();
     case 'privacy': return privacyScreen();
-    // Opens the mail app (mailto: support@surety.money) with only the app version and phone model in the body.
-    case 'feedback': return snackbar('Opens your mail app');
+    // Opens the Google feedback form in the browser, prefilled with app version, phone model, Android version and source In-app only.
+    case 'feedback': return snackbar('Opens the feedback form');
     case 'tab': return goTab(t.dataset.tab);
     case 'search': S.search = { on: true, q: '' }; return render('fwd');
     case 'clearq': S.search.q = ''; return render();

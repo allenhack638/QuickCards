@@ -65,7 +65,9 @@ The app has no server, no account, no analytics/ads SDK and no `INTERNET` permis
   - "Collect" means transmitting data off the device; everything is on-device only.
   - Share, Autofill and Export are **user-initiated** transfers to a destination the user
     chooses, which the Data safety definition exempts from "sharing". The privacy policy
-    spells this out.
+    spells this out. Send feedback is the same: the app only opens a form in the browser with
+    the version, phone model and Android version prefilled; nothing leaves until the user
+    submits it in the browser.
 - **Data encrypted in transit:** not applicable (nothing is transmitted).
 - **Deletion:** users can permanently erase everything in Settings › Backup › Erase all data.
 - **Independent security review:** optional; not claimed.
@@ -112,6 +114,8 @@ export ANDROID_SERIAL=<serial>
 ./gradlew :app:assembleDebug
 adb -s "$ANDROID_SERIAL" install -r app/build/outputs/apk/debug/QuickCards-debug.apk
 ```
+
+Before each release, add the new versionName (for example `2.9.0`) as an option of the **App version** dropdown in the QuickCards feedback form (Surety Google account), or feedback from that version arrives with the version blank.
 
 CI builds the AAB on a `v<versionName>` release and uploads `play-upload` (AAB + mapping).
 When the `PLAY_SERVICE_ACCOUNT_JSON` secret is set, CI also uploads the bundle and mapping to

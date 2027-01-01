@@ -19,7 +19,7 @@ Use `4111 1111 1111 1111` (a public Visa test number), any future expiry such as
 ## Checklist
 
 Tick each one and note the date. If something looks wrong, use **Settings › About › Send
-feedback** (it adds only the app version and phone model; you write the rest).
+feedback**. It opens a short form with the app version, phone and Android version already filled in; you write the rest.
 
 | # | Try this | Expect | Date |
 |---|---|---|---|

@@ -63,7 +63,10 @@ object QcIcons {
     val download: ImageVector by lazy { symbol("download", QcSymbolPaths.downloadFill) }
     val shield: ImageVector by lazy { symbol("shield", QcSymbolPaths.shieldFill) }
     val info: ImageVector by lazy { symbol("info", QcSymbolPaths.infoFill) }
-    val mail: ImageVector by lazy { symbol("mail", QcSymbolPaths.mailFill) }
+    val mail: ImageVector by lazy { symbol("mail", QcSymbolPaths.mail) }
+
+    /* Outline (FILL 0) rows: the Settings About group keeps one line weight (owner, 1 Jan 2027). */
+    val encryptedOutline: ImageVector by lazy { symbol("encryptedOutline", QcSymbolPaths.encrypted) }
     val eventBusy: ImageVector by lazy { symbol("eventBusy", QcSymbolPaths.eventBusyFill) }
     val eventUpcoming: ImageVector by lazy { symbol("eventUpcoming", QcSymbolPaths.eventUpcomingFill) }
     val hourglassBottom: ImageVector by lazy { symbol("hourglassBottom", QcSymbolPaths.hourglassEmptyFill) }

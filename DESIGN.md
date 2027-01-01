@@ -454,7 +454,7 @@ Outlined field, min 48, `r-md`, 1dp `outline`; focus 2dp accent; error = `danger
 
 ### Icons
 
-Material Symbols Rounded, weight 400, grade 0, optical size 24, one family. **Filled (FILL 1)** for every list, row and leading icon in Settings, Manage, sheets, dialogs, banners and pickers; outlined for top-bar actions and in-field icons. Navigation bar per M3: selected filled, unselected outlined. Row icons `ink-2`.
+Material Symbols Rounded, weight 400, grade 0, optical size 24, one family. **Filled (FILL 1)** for every list, row and leading icon in Settings, Manage, sheets, dialogs, banners and pickers; outlined for top-bar actions and in-field icons. Exception: the Settings About group (Version, Privacy policy, Send feedback) uses outlined icons so its three rows share one line weight. Row subtitles stay on one line at 360 dp; write them short rather than let them wrap. Navigation bar per M3: selected filled, unselected outlined. Row icons `ink-2`.
 
 | Row | Icon | Row | Icon |
 |---|---|---|---|
@@ -464,7 +464,7 @@ Material Symbols Rounded, weight 400, grade 0, optical size 24, one family. **Fi
 | Tags on cards | sell | Export backup | upload |
 | Add cards by tapping | contactless | Import cards | download |
 | Expired cards | event_busy | Version | info |
-| Expires soon | hourglass_empty | Privacy policy | shield |
+| Expires soon | hourglass_empty | Privacy policy | encrypted |
 | Clear clipboard | content_paste_off | Send feedback | mail |
 | | | Erase all data | delete |
 | Expiry and CVV notification | notifications | Holders | person |

@@ -299,7 +299,7 @@ fun SettingsScreen(
                     VersionRow(updateState, onUpdate, onCompleteUpdate)
                     QcListRow(
                         title = stringResource(R.string.settings_privacy_title),
-                        icon = QcIcons.shield,
+                        icon = QcIcons.encryptedOutline,
                         onClick = onPrivacy,
                         trailing = { QcChevron() }
                     )
@@ -466,30 +466,26 @@ private fun AutofillRow(settings: AppSettings, modifier: Modifier) {
     )
 }
 
-/** Opens the mail app with the app version and phone model only. */
+/** Opens the feedback form in the browser, prefilled with the version, phone, Android version and source only. */
 @Composable
 private fun FeedbackRow() {
     val context = LocalContext.current
     val snackbar = LocalSnackbar.current
-    val version = BuildConfig.VERSION_NAME
-    val address = stringResource(R.string.settings_feedback_address)
-    val subject = stringResource(R.string.settings_feedback_subject, version)
-    val body = stringResource(
-        R.string.settings_feedback_body,
-        version,
-        FeedbackMail.phoneModel(Build.MANUFACTURER.orEmpty(), Build.MODEL.orEmpty())
+    val url = FeedbackForm.url(
+        formUrl = stringResource(R.string.settings_feedback_form_url),
+        versionName = BuildConfig.VERSION_NAME,
+        phone = FeedbackForm.phoneModel(Build.MANUFACTURER.orEmpty(), Build.MODEL.orEmpty()),
+        android = FeedbackForm.androidVersion(Build.VERSION.SDK_INT)
     )
-    val noApp = stringResource(R.string.settings_feedback_no_app)
+    val noBrowser = stringResource(R.string.settings_feedback_no_browser)
     QcListRow(
         title = stringResource(R.string.settings_feedback_title),
         icon = QcIcons.mail,
         subtitle = stringResource(R.string.settings_feedback_subtitle),
         onClick = {
             AppLockController.beginShareSheet()
-            val opened = runCatching {
-                context.startActivity(FeedbackMail.intent(address, subject, body))
-            }.isSuccess
-            if (!opened) snackbar.show(noApp, long = true)
+            val opened = runCatching { context.startActivity(FeedbackForm.intent(url)) }.isSuccess
+            if (!opened) snackbar.show(noBrowser, long = true)
         },
         trailing = { QcChevron() }
     )
@@ -508,7 +504,7 @@ private fun VersionRow(state: AppUpdates.State, onUpdate: () -> Unit, onComplete
     }
     QcListRow(
         title = stringResource(R.string.settings_version_title),
-        icon = if (state == AppUpdates.State.None) QcIcons.info else QcIcons.update,
+        icon = if (state == AppUpdates.State.None) QcIcons.infoOutline else QcIcons.update,
         subtitle = subtitle,
         subtitleColor = if (action != null) accent else null,
         onClick = action

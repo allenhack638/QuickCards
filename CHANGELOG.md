@@ -4,8 +4,8 @@ All notable changes to this project are documented in this file.
 
 ## [2.8.1] - 2026-12-14
 
-- Added: Settings › About › Send feedback opens your mail app with a message to support@surety.money. Only the app version and phone model are added; no card data.
-- Changed: the privacy policy explains Send feedback (effective 14 December 2026).
+- Added: Settings › About › Send feedback opens a short feedback form in your browser. Only the app version, phone model and Android version are filled in; no card data.
+- Changed: the privacy policy explains Send feedback (effective 1 January 2027).
 
 ## [2.8.0] - 2026-11-25
 
